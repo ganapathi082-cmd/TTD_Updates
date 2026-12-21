@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import type {
   BookingRecord,
@@ -59,7 +60,9 @@ export interface DatabaseSchema {
 }
 
 const CURRENT_SEED_VERSION = 3;
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'srivari-data')
+  : path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'store.json');
 
 function createInitialDb(): DatabaseSchema {
@@ -136,11 +139,15 @@ export function getDb(): DatabaseSchema {
 }
 
 export function saveDb(db: DatabaseSchema): void {
-  ensureDir();
-  const tmpFile = `${DB_FILE}.tmp.${process.pid}`;
-  fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2), 'utf-8');
-  fs.renameSync(tmpFile, DB_FILE);
   cachedDb = db;
+  try {
+    ensureDir();
+    const tmpFile = `${DB_FILE}.tmp.${process.pid}`;
+    fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2), 'utf-8');
+    fs.renameSync(tmpFile, DB_FILE);
+  } catch {
+    // Serverless or read-only filesystem: keep state in memory
+  }
 }
 
 // Ephemeral in-memory fallback keys

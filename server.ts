@@ -3,7 +3,6 @@ import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import type {
   AdminOverviewStats,
   BookingRecord,
@@ -226,10 +225,12 @@ async function tryRefreshOfficialTtd(force = false) {
   return db.settings;
 }
 
-// Background 2-minute official TTD sync loop
-setInterval(() => {
-  void tryRefreshOfficialTtd(false);
-}, TTD_CACHE_TTL_MS).unref();
+// Background 2-minute official TTD sync loop (persistent Node runtimes only)
+if (!process.env.VERCEL) {
+  setInterval(() => {
+    void tryRefreshOfficialTtd(false);
+  }, TTD_CACHE_TTL_MS).unref();
+}
 
 // Auth middleware (strictly enforces admin role)
 function requireAdmin(req: AuthedRequest, res: Response, next: NextFunction) {
@@ -1208,6 +1209,7 @@ async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -1235,7 +1237,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
+
+export default app;
