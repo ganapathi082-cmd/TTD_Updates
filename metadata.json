@@ -1,0 +1,6 @@
+{
+  "name": "Srivari Seva & Travels",
+  "description": "Bilingual (English & Telugu) Tirumala Tirupati Pilgrim Hub featuring official TTD Darshan guides, SSD token status tracking, private room & cab bookings, nearby temples directory, sandbox payment gateway, instant QR receipts, and a company admin portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
