@@ -7,7 +7,7 @@ import type {
   PortalSettings,
   SSDCounterLog,
   TempleInfo,
-} from '../src/types/domain.ts';
+} from '../src/types/domain';
 
 const IMG = {
   hillsHero: '/src/assets/images/hero_tirumala_hills_1797837096649.jpg',
