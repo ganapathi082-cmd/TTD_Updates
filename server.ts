@@ -12,7 +12,7 @@ import type {
   HotelRoom,
   PaymentMethod,
   SSDCounterStatus,
-} from './src/types/domain';
+} from './src/types/domain.js';
 import {
   getDb,
   getPaymentKeyId,
@@ -24,7 +24,7 @@ import {
   verifyPassword,
   verifySessionToken,
   type SessionPayload,
-} from './server/db';
+} from './server/db.js';
 
 dotenv.config();
 

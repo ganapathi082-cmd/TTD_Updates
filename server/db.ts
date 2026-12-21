@@ -11,7 +11,7 @@ import type {
   PortalSettings,
   SSDCounterLog,
   TempleInfo,
-} from '../src/types/domain';
+} from '../src/types/domain.js';
 import {
   SEED_BOOKINGS,
   SEED_CABS,
@@ -21,7 +21,7 @@ import {
   SEED_SETTINGS,
   SEED_SSD_COUNTERS,
   SEED_TEMPLES,
-} from './seedData';
+} from './seedData.js';
 
 export interface AdminUserRecord {
   id: string;
